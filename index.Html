@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>SIPRTLH | Sistem Bantuan Rumah Tidak Layak Huni</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- ================= LOGIN ================= -->
+
+
+<div id="loginPage">
+
+
+
+<div class="login-wrapper">
+
+
+
+<div class="login-left">
+
+
+<i class="fa-solid fa-house-chimney"></i>
+
+
+<h1>
+SIPRTLH
+</h1>
+
+
+
+<p>
+
+Sistem Informasi Penentuan 
+Penerimaan Bantuan Rumah Tidak Layak Huni
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="login-right">
+
+
+
+<h2>
+
+Login Sistem
+
+</h2>
+
+
+
+
+<label>
+Role
+</label>
+
+
+<select id="roleLogin">
+
+
+<option value="admin">
+
+Admin
+
+</option>
+
+
+<option value="petugas">
+
+Petugas Survey
+
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+<label>
+Username
+</label>
+
+
+<input id="username">
+
+
+
+
+
+
+<label>
+Password
+</label>
+
+
+<input id="password"
+type="password">
+
+
+
+
+
+<button onclick="login()">
+
+Masuk
+
+</button>
+
+
+
+
+
+<div class="info-login">
+
+
+Admin
+
+<br>
+
+username :
+admin
+
+<br>
+
+password :
+12345
+
+
+
+<hr>
+
+
+
+Petugas
+
+<br>
+
+username :
+petugas
+
+<br>
+
+password :
+12345
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- ================= APLIKASI ================= -->
+
+
+
+<div id="app">
+
+
+
+
+
+<!-- SIDEBAR -->
+
+
+<aside class="sidebar">
+
+
+
+<div class="brand">
+
+
+<i class="fa fa-house"></i>
+
+
+<span>
+
+SIPRTLH
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="menu">
+
+
+
+
+
+<button onclick="showPage('dashboard')">
+
+<i class="fa fa-chart-line"></i>
+
+Dashboard
+
+</button>
+
+
+
+
+
+
+
+<button onclick="showPage('pemohon')"
+id="menuAdmin">
+
+
+<i class="fa fa-users"></i>
+
+
+Data Pemohon
+
+
+</button>
+
+
+
+
+
+
+
+<button onclick="showPage('survey')">
+
+
+<i class="fa fa-map-location-dot"></i>
+
+
+Survey Lapangan
+
+
+</button>
+
+
+
+
+
+
+
+<button onclick="showPage('saw')"
+id="menuSaw">
+
+
+<i class="fa fa-ranking-star"></i>
+
+
+Penilaian SAW
+
+
+</button>
+
+
+
+
+
+
+
+<button onclick="showPage('bantuan')">
+
+
+<i class="fa fa-hand-holding-heart"></i>
+
+
+Bantuan
+
+
+</button>
+
+
+
+
+
+
+
+
+<button onclick="showPage('laporan')"
+id="menuLaporan">
+
+
+<i class="fa fa-file-excel"></i>
+
+
+Laporan
+
+
+</button>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="sidebar-bottom">
+
+
+<button onclick="logout()">
+
+
+<i class="fa fa-right-from-bracket"></i>
+
+
+Logout
+
+
+</button>
+
+
+</div>
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- CONTENT -->
+
+
+<main class="content">
+
+
+
+
+
+<!-- HEADER -->
+
+
+<header class="navbar">
+
+
+
+<div>
+
+
+<h2 id="judulHalaman">
+
+Dashboard
+
+</h2>
+
+
+
+<p>
+
+Sistem Informasi RTLH
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="right-menu">
+
+
+
+
+
+
+<div class="notification"
+onclick="openNotification()">
+
+
+
+<i id="bellIcon"
+class="fa fa-bell"></i>
+
+
+
+<span id="notifJumlah">
+
+3
+
+</span>
+
+
+
+
+
+
+
+<div id="notifBox">
+
+
+
+<div onclick="goNotif('pemohon')">
+
+
+<i class="fa fa-user-plus"></i>
+
+
+Pemohon baru masuk
+
+
+</div>
+
+
+
+
+
+<div onclick="goNotif('survey')">
+
+
+<i class="fa fa-house"></i>
+
+
+Survey belum selesai
+
+
+</div>
+
+
+
+
+
+<div onclick="goNotif('bantuan')">
+
+
+<i class="fa fa-check"></i>
+
+
+Bantuan disetujui
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="admin">
+
+
+<i class="fa fa-user-circle"></i>
+
+
+<span id="userLogin">
+
+Admin
+
+</span>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================= DASHBOARD ================= -->
+
+
+
+<section id="dashboard"
+class="page">
+
+
+
+
+
+
+
+<div class="summary">
+
+
+
+
+
+<div class="summary-card">
+
+
+<i class="fa fa-users"></i>
+
+
+<div>
+
+
+<p>
+
+Total Pemohon
+
+</p>
+
+
+<h1 id="jumlahPemohon">
+
+0
+
+</h1>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="summary-card">
+
+
+<i class="fa fa-clock"></i>
+
+
+<div>
+
+
+<p>
+
+Menunggu
+
+</p>
+
+
+<h1 id="jumlahMenunggu">
+
+0
+
+</h1>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="summary-card">
+
+
+<i class="fa fa-circle-check"></i>
+
+
+<div>
+
+
+<p>
+
+Diterima
+
+</p>
+
+
+<h1 id="jumlahDiterima">
+
+0
+
+</h1>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="summary-card">
+
+
+<i class="fa fa-circle-xmark"></i>
+
+
+<div>
+
+
+<p>
+
+Ditolak
+
+</p>
+
+
+<h1 id="jumlahDitolak">
+
+0
+
+</h1>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="dashboard-chart">
+
+
+
+
+
+<div class="chart-card">
+
+
+<h3>
+
+Statistik Bantuan
+
+</h3>
+
+
+<canvas id="statusChart"></canvas>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="chart-card">
+
+
+<h3>
+
+Perkembangan Pemohon
+
+</h3>
+
+
+<canvas id="lineChart"></canvas>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="dashboard-extra">
+
+
+
+
+
+<div class="info-card">
+
+
+
+<h3>
+
+
+<i class="fa fa-bullhorn"></i>
+
+
+Pengumuman
+
+
+</h3>
+
+
+
+
+
+<div class="announcement">
+
+
+<p>
+
+📢 Pendataan RTLH tahun 2026 sedang berlangsung
+
+</p>
+
+
+<p>
+
+📢 Petugas survey wajib melakukan verifikasi lapangan
+
+</p>
+
+
+<p>
+
+📢 Penentuan penerima menggunakan metode SAW
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="info-card">
+
+
+<h3>
+
+
+<i class="fa fa-clock-rotate-left"></i>
+
+
+Aktivitas Terbaru
+
+
+</h3>
+
+
+
+<div id="aktivitas">
+
+
+<p>
+
+✔ Data pemohon baru masuk
+
+</p>
+
+
+<p>
+
+✔ Survey menunggu proses
+
+</p>
+
+
+<p>
+
+✔ Laporan siap dibuat
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="info-card">
+
+
+<h3>
+
+
+<i class="fa fa-ranking-star"></i>
+
+
+Prioritas Bantuan
+
+
+</h3>
+
+
+
+<div id="topPenerima">
+
+
+Belum ada data
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+</section>
+<!-- ================= DATA PEMOHON ================= -->
+
+
+<section id="pemohon"
+class="page hidden">
+
+
+
+
+
+<div class="page-header">
+
+
+
+<div>
+
+
+<h2>
+
+Data Pemohon RTLH
+
+</h2>
+
+
+<p>
+
+Kelola data masyarakat yang mengajukan bantuan
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+<button onclick="openModal()">
+
+
+<i class="fa fa-plus"></i>
+
+
+Tambah Pemohon
+
+
+</button>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="filter-box">
+
+
+<input 
+id="search"
+
+placeholder="Cari nama pemohon..."
+
+onkeyup="renderData()">
+
+
+
+
+
+<select id="filterStatus"
+onchange="renderData()">
+
+
+
+<option value="">
+
+Semua Status
+
+</option>
+
+
+
+<option value="Menunggu">
+
+Menunggu
+
+</option>
+
+
+
+<option value="Diterima">
+
+Diterima
+
+</option>
+
+
+
+<option value="Ditolak">
+
+Ditolak
+
+</option>
+
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="table-card">
+
+
+
+<table>
+
+
+
+<thead>
+
+
+<tr>
+
+
+<th>No</th>
+
+
+<th>Nama</th>
+
+
+<th>NIK</th>
+
+
+<th>Alamat</th>
+
+
+<th>Penghasilan</th>
+
+
+<th>Skor SAW</th>
+
+
+<th>Status</th>
+
+
+<th>Aksi</th>
+
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+
+<tbody id="dataTable">
+
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+</div>
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================= SURVEY LAPANGAN ================= -->
+
+
+<section id="survey"
+class="page hidden">
+
+
+<div class="page-header">
+
+<div>
+
+<h2>
+Survey Lapangan
+</h2>
+
+<p>
+Monitoring verifikasi kondisi rumah pemohon
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="survey-dashboard">
+
+
+<div class="survey-box">
+
+<i class="fa fa-house"></i>
+
+<div>
+
+<p>Total Survey</p>
+
+<h2 id="totalSurvey">
+0
+</h2>
+
+</div>
+
+</div>
+
+
+
+
+<div class="survey-box">
+
+<i class="fa fa-spinner"></i>
+
+<div>
+
+<p>Belum Survey</p>
+
+<h2 id="belumSurvey">
+0
+</h2>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="survey-box">
+
+<i class="fa fa-circle-check"></i>
+
+<div>
+
+<p>Selesai</p>
+
+<h2 id="selesaiSurvey">
+0
+</h2>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="table-card">
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+
+<th>No</th>
+
+<th>Pemohon</th>
+
+<th>Alamat</th>
+
+<th>Kondisi Rumah</th>
+
+<th>Petugas</th>
+
+<th>Status</th>
+
+<th>Aksi</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+<tbody id="surveyContainer">
+
+
+</tbody>
+
+
+
+</table>
+
+
+</div>
+
+
+
+</section>
+
+<!-- ================= PENILAIAN SAW ================= -->
+
+
+
+
+<section id="saw"
+
+class="page hidden">
+
+
+
+
+
+
+<div class="page-header">
+
+
+
+<div>
+
+
+<h2>
+
+Penilaian SAW
+
+</h2>
+
+
+
+<p>
+
+Sistem perangkingan penerima bantuan
+
+</p>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="criteria-box">
+
+
+
+
+
+<div class="criteria-card">
+
+
+<i class="fa fa-money-bill"></i>
+
+
+
+<h3>
+
+C1
+
+</h3>
+
+
+<p>
+
+Penghasilan
+
+</p>
+
+
+<b>
+
+Bobot 40%
+
+</b>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="criteria-card">
+
+
+<i class="fa fa-house"></i>
+
+
+
+<h3>
+
+C2
+
+</h3>
+
+
+<p>
+
+Kondisi Rumah
+
+</p>
+
+
+<b>
+
+Bobot 30%
+
+</b>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="criteria-card">
+
+
+<i class="fa fa-users"></i>
+
+
+
+<h3>
+
+C3
+
+</h3>
+
+
+<p>
+
+Jumlah Tanggungan
+
+</p>
+
+
+<b>
+
+Bobot 20%
+
+</b>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="criteria-card">
+
+
+<i class="fa fa-droplet"></i>
+
+
+
+<h3>
+
+C4
+
+</h3>
+
+
+<p>
+
+Sanitasi
+
+</p>
+
+
+<b>
+
+Bobot 10%
+
+</b>
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="saw-table-card">
+
+
+
+<h3>
+
+Hasil Perankingan
+
+</h3>
+
+
+
+
+
+<div id="sawContainer">
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================= BANTUAN ================= -->
+
+<section id="bantuan"
+class="page hidden">
+
+
+
+<div class="page-header">
+
+
+<div>
+
+<h2>
+Realisasi Bantuan RTLH
+</h2>
+
+
+<p>
+Monitoring proses bantuan rumah tidak layak huni
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="bantuan-summary">
+
+
+<div class="bantuan-stat">
+
+<i class="fa fa-users"></i>
+
+<p>Penerima</p>
+
+<h2 id="totalPenerima">
+0
+</h2>
+
+
+</div>
+
+
+
+
+<div class="bantuan-stat">
+
+<i class="fa fa-spinner"></i>
+
+<p>Proses</p>
+
+<h2 id="totalProses">
+0
+</h2>
+
+
+</div>
+
+
+
+
+
+<div class="bantuan-stat">
+
+<i class="fa fa-check"></i>
+
+<p>Selesai</p>
+
+<h2 id="totalSelesai">
+0
+</h2>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div id="bantuanContainer"
+class="bantuan-grid">
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+<!-- ================= LAPORAN ================= -->
+
+
+
+<section id="laporan"
+
+class="page hidden">
+
+
+
+
+
+<div class="page-header">
+
+
+
+<div>
+
+
+<h2>
+
+Laporan Statistik
+
+</h2>
+
+
+
+<p>
+
+Rekap data bantuan RTLH
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="report-card">
+
+
+
+
+
+<div>
+
+
+<i class="fa fa-users"></i>
+
+
+<h3>
+
+Total Data
+
+</h3>
+
+
+<h1 id="laporanTotal">
+
+0
+
+</h1>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div>
+
+
+<i class="fa fa-house-circle-check"></i>
+
+
+<h3>
+
+Penerima Bantuan
+
+</h3>
+
+
+<h1 id="laporanTerima">
+
+0
+
+</h1>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div>
+
+
+<i class="fa fa-clock"></i>
+
+
+<h3>
+
+Menunggu
+
+</h3>
+
+
+<h1 id="laporanPending">
+
+0
+
+</h1>
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<button onclick="exportExcel()">
+
+
+<i class="fa fa-file-excel"></i>
+
+
+Export Laporan Excel
+
+
+</button>
+
+
+
+
+
+
+</section>
+<!-- ================= MODAL CRUD ================= -->
+
+
+<div id="modal">
+
+
+
+
+
+<div class="modal-content">
+
+
+
+
+
+
+
+<div class="modal-header">
+
+
+
+<h2>
+
+Form Data Pemohon
+
+</h2>
+
+
+
+
+<span onclick="closeModal()">
+
+×
+
+
+</span>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<input 
+type="hidden"
+
+id="editId">
+
+
+
+
+
+
+
+<label>
+
+Nama Lengkap
+
+</label>
+
+
+<input 
+
+id="nama"
+
+placeholder="Masukkan nama lengkap">
+
+
+
+
+
+
+
+<label>
+
+NIK
+
+</label>
+
+
+<input 
+
+id="nik"
+
+placeholder="Masukkan NIK">
+
+
+
+
+
+
+
+<label>
+
+Alamat
+
+</label>
+
+
+<input 
+
+id="alamat"
+
+placeholder="Masukkan alamat">
+
+
+
+
+
+
+
+<label>
+
+Penghasilan Per Bulan
+
+</label>
+
+
+<input 
+
+id="penghasilan"
+
+type="number"
+
+placeholder="Contoh: 1500000">
+
+
+
+
+
+
+
+
+<label>
+
+Jumlah Tanggungan
+
+</label>
+
+
+<input 
+
+id="tanggungan"
+
+type="number"
+
+placeholder="Jumlah anggota keluarga">
+
+
+
+
+
+
+
+<label>
+
+Kondisi Rumah
+
+</label>
+
+
+
+
+<select id="kondisi">
+
+
+
+<option value="10">
+
+Rusak Berat
+
+</option>
+
+
+
+<option value="7">
+
+Rusak Sedang
+
+</option>
+
+
+
+<option value="3">
+
+Baik
+
+</option>
+
+
+
+</select>
+
+
+
+
+
+
+
+
+
+<label>
+
+Status Survey
+
+</label>
+
+
+
+
+
+<select id="surveyStatus">
+
+
+
+<option value="Belum">
+
+Belum Survey
+
+</option>
+
+
+
+<option value="Selesai">
+
+Sudah Survey
+
+</option>
+
+
+
+</select>
+
+
+
+
+
+
+
+
+
+<label>
+
+Status Bantuan
+
+</label>
+
+
+
+
+
+<select id="statusBantuan">
+
+
+
+<option value="Menunggu">
+
+Menunggu
+
+</option>
+
+
+
+<option value="Diterima">
+
+Diterima
+
+</option>
+
+
+
+<option value="Ditolak">
+
+Ditolak
+
+</option>
+
+
+
+</select>
+
+
+
+
+
+
+
+
+
+<div class="modal-action">
+
+
+
+
+
+
+<button onclick="saveData()">
+
+
+<i class="fa fa-save"></i>
+
+
+Simpan Data
+
+
+</button>
+
+
+
+
+
+
+
+<button onclick="closeModal()">
+
+
+
+Batal
+
+
+</button>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================= SCRIPT ================= -->
+
+
+
+<script src="script.js"></script>
+
+
+
+
+</body>
+
+
+</html>
